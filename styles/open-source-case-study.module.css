@@ -231,8 +231,33 @@
   margin-top: 1.5rem;
 }
 
-.codeSample > p {
-  margin: 0 0 0.5rem;
+.codeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.codeHeader button {
+  flex: none;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--page-border);
+  border-radius: 6px;
+  background: none;
+  color: var(--page-text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.codeHeader button:hover {
+  border-color: var(--page-accent);
+}
+
+.codeHeader p {
+  margin: 0;
   color: var(--page-faint);
   font-size: 0.75rem;
   font-weight: 700;
@@ -241,9 +266,10 @@
 }
 
 .codeSample pre {
+  max-height: 32rem;
   margin: 0;
   padding: 1rem;
-  overflow-x: auto;
+  overflow: auto;
   border: 1px solid var(--page-border);
   border-radius: 8px;
   background: var(--page-surface-soft);

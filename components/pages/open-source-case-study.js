@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Layout from "../layout";
+import CodeSample from "../code-sample";
 import styles from "../../styles/open-source-case-study.module.css";
 
 function Section({ heading, body, items, code }) {
@@ -18,12 +19,7 @@ function Section({ heading, body, items, code }) {
             ))}
           </dl>
         )}
-        {code?.map(({ label, source }) => (
-          <div className={styles.codeSample} key={label}>
-            <p>{label}</p>
-            <pre><code>{source}</code></pre>
-          </div>
-        ))}
+        {code?.map((sample) => <CodeSample key={sample.label} {...sample} />)}
       </div>
     </section>
   );
@@ -52,19 +48,21 @@ export default function OpenSourceCaseStudy({ project, next }) {
           <h1 className={styles.title}>{name}</h1>
           <p className={styles.tagline}>{tagline}</p>
           <p className={styles.lede}>{description}</p>
-          <div className={styles.actions}>
-            {links.map(({ label, href, primary }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={primary ? styles.buttonPrimary : styles.button}
-              >
-                {label} <span aria-hidden="true">&rarr;</span>
-              </a>
-            ))}
-          </div>
+          {links.length > 0 && (
+            <div className={styles.actions}>
+              {links.map(({ label, href, primary }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={primary ? styles.buttonPrimary : styles.button}
+                >
+                  {label} <span aria-hidden="true">&rarr;</span>
+                </a>
+              ))}
+            </div>
+          )}
         </header>
 
         {image && (
